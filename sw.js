@@ -1,4 +1,4 @@
-const CACHE='ski-one-shell-2.0-dev-0.71.2';
+const CACHE='ski-one-shell-2.0-dev-0.71.3';
 const ROOT=self.registration.scope;
 const INDEX=new URL('index.html',ROOT).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
