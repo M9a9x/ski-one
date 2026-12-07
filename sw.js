@@ -1,11 +1,11 @@
-const CACHE='ski-one-shell-2.0-dev-0.74.2';
+const CACHE='ski-one-shell-2.0-dev-0.74.3';
 const ROOT=self.registration.scope;
 const INDEX=new URL('index.html',ROOT).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  const response=await fetch(INDEX,{cache:'reload'});
  if(!response.ok) throw new Error('App shell unavailable');
- await cache.put(INDEX,response);
+ await cache.put(INDEX,response); await self.skipWaiting();
  // Icons and manifest must not prevent installation.
  await Promise.allSettled(['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(p=>cache.add(new URL(p,ROOT).href)));
 })()));
